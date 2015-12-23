@@ -20,3 +20,10 @@ Conversant Disruptor comes in two flavors:  `PushPull` and `Multithread`.   `Pus
 The `Multithread` implementation provides a full blocking queue implementation which may be used with multiple producer and consumer threads, however keep in mind that performance is degraded as the number of threads increase.   This is a natural artifact of the disruptor strategy because most of performance comes from a particular thread obtaining the shared context by chance.  The number of threads should be kept to a minimum.     Ultimately there is a 5x performance penalty for using the `Multithread` version even for a push-pull scenario.
 
 Conversant Disruptor provides four different implementations.   The `ConcurrentQueue` implementations provide the rudimentary queuing functionality without any of the timing or waiting functionality spec'd by Java's api.   This is useful if you are developing an application that will utilize spin locking or where timed waiting is not needed.  The `BlockingQueue` implementations provide full support of the `Java BlockingQueue` interface including blocking and waiting timing support.
+
+| Disruptor | Description |
+------------|--------------
+`PushPullConcurrentQueue` | Single producer, single consumer `ConcurrentQueue`
+`MultithreadConcurrentQueue` | Multi producer, multi consumer `ConcurrentQueue`
+`PushPullBlockingQueue` | Single producer, single consumer `Java BlockingQueue`
+`DisruptorBlockingQueue`| Multi producer, multi consumer `Java Blocking Queue`
