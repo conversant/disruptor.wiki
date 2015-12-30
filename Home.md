@@ -28,6 +28,10 @@ Conversant Disruptor provides four different implementations.   The `ConcurrentQ
 `PushPullBlockingQueue` | Single producer, single consumer `Java BlockingQueue`
 `DisruptorBlockingQueue`| Multi producer, multi consumer `Java Blocking Queue`
 
+### Batch
+
+It is convenient to access the Conversant Disruptor as a BlockingQueue, using the typical `offer` and `poll` methods.  However ConcurrentQueue also provides a method to bulk remove: `int remove(E[] elements)`.    In the case where thread contention is assured, the bulk removal can achieve transfer of multiple elements with the equivalent CAS/sequence overhead of just a single transaction.     For specialized applications, where thread contention is well understood, this could afford an order of magnitude performance improvement.
+ 
 ## Examples
 
 ### Intra-thread messaging
