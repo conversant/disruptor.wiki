@@ -29,6 +29,18 @@ Conversant Disruptor provides four different implementations.   The `ConcurrentQ
 `DisruptorBlockingQueue`| Multi producer, multi consumer `Java Blocking Queue`
 
 ## Examples
+
+# Intra-thread messaging
+
+This is an extremely contrived example that performs calculations in a separate
+thread.  It would not be wise to perform extremely fast operations such as INCREMENT and DECREMENT
+in a separate thread.   However, this example could be adapted easily for a use case where
+lower performing asynchrounous operations are substituted.
+
+Things to notice in this example:
+  1. The message passed is immutable and small, it does not create garbage
+  2. The activity on the accumulator is synchronized using the accumulatorSequence
+
 ```
 package com.conversant.util.concurrent;
 
@@ -47,11 +59,11 @@ public class DisruptorExample {
     private volatile boolean isStopped = false;
 
     private final AtomicSequence accumulatorSequence = new AtomicSequence();
-    private volatile int accumulator = 0;
+    private volatile int accumulator = -1;
 
     DisruptorExample() {
         messageQueue = new DisruptorBlockingQueue<>(512);
-        final int nThreads = 1;
+        final int nThreads = Runtime.getRuntime().availableProcessors();
         calcThreads = Executors.newFixedThreadPool(nThreads);
         for(int i=0; i<nThreads; i++) {
             calcThreads.execute(new Calculator());
@@ -63,23 +75,23 @@ public class DisruptorExample {
 
         try {
             example.clear();
+
+            while(example.getAccumulator() != 0) Thread.yield();
+
+            example.addX(1000);
+            example.decrementX(500);
             example.addX(100);
-            example.decrementX(10);
+            example.decrementX(50);
+            example.addX(10);
+            example.decrementX(5);
 
-            example.awaitProcessing();
+            while(!example.messageQueue.isEmpty() || example.getAccumulator() != 555) Thread.yield();
 
-            if(example.getAccumulator() != 90) {
-                throw new RuntimeException("Are you sure you did this right: "+example.getAccumulator());
-            }
             System.out.println("Got it:"+example.getAccumulator());
         } finally {
             example.stop();
         }
 
-    }
-
-    private void awaitProcessing() {
-        while(!messageQueue.isEmpty()) Thread.yield();
     }
 
     private void addX(final int n) {
