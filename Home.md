@@ -39,7 +39,7 @@ It is convenient to access the Conversant Disruptor as a BlockingQueue, using th
 This is an extremely contrived example that performs calculations in a separate
 thread.  It would not be wise to perform extremely fast operations such as INCREMENT and DECREMENT
 in a separate thread.   However, this example could be adapted easily for a use case where
-lower performing asynchrounous operations are substituted.
+lower performing asynchronous operations are substituted.
 
 Things to notice in this example:
   1. The message passed is immutable and small, it does not create garbage
