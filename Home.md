@@ -30,7 +30,7 @@ Conversant Disruptor provides four different implementations.   The `ConcurrentQ
 
 ## Examples
 
-# Intra-thread messaging
+### Intra-thread messaging
 
 This is an extremely contrived example that performs calculations in a separate
 thread.  It would not be wise to perform extremely fast operations such as INCREMENT and DECREMENT
