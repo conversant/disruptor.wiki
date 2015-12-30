@@ -29,4 +29,138 @@ Conversant Disruptor provides four different implementations.   The `ConcurrentQ
 `DisruptorBlockingQueue`| Multi producer, multi consumer `Java Blocking Queue`
 
 ## Examples
+```
+package com.conversant.util.concurrent;
 
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
+/**
+ * Created by jcairns on 12/30/15.
+ */
+public class DisruptorExample {
+    private final BlockingQueue<Message> messageQueue;
+    private final ExecutorService calcThreads;
+
+    private volatile boolean isStopped = false;
+
+    private final AtomicSequence accumulatorSequence = new AtomicSequence();
+    private volatile int accumulator = 0;
+
+    DisruptorExample() {
+        messageQueue = new DisruptorBlockingQueue<>(512);
+        final int nThreads = 1;
+        calcThreads = Executors.newFixedThreadPool(nThreads);
+        for(int i=0; i<nThreads; i++) {
+            calcThreads.execute(new Calculator());
+        }
+    }
+
+    public static void main(final String[] args) {
+        final DisruptorExample example = new DisruptorExample();
+
+        try {
+            example.clear();
+            example.addX(100);
+            example.decrementX(10);
+
+            example.awaitProcessing();
+
+            if(example.getAccumulator() != 90) {
+                throw new RuntimeException("Are you sure you did this right: "+example.getAccumulator());
+            }
+            System.out.println("Got it:"+example.getAccumulator());
+        } finally {
+            example.stop();
+        }
+
+    }
+
+    private void awaitProcessing() {
+        while(!messageQueue.isEmpty()) Thread.yield();
+    }
+
+    private void addX(final int n) {
+        for(int i=0; i<n; i++) {
+            while(!messageQueue.offer(Message.INCREMENT))
+                Thread.yield();
+        }
+    }
+
+    private void decrementX(final int n) {
+        for(int i=0; i<n; i++) {
+            while(!messageQueue.offer(Message.DECREMENT))
+                Thread.yield();
+        }
+    }
+
+    private void clear() {
+        while(!messageQueue.offer(Message.CLEAR))
+            Thread.yield();
+    }
+
+    private void stop() {
+        while(!messageQueue.offer(Message.STOP))
+            Thread.yield();
+
+        calcThreads.shutdown();
+    }
+
+    private int getAccumulator() {
+        return accumulator;
+    }
+
+    private enum Message {
+        INCREMENT,
+        DECREMENT,
+        CLEAR,
+        STOP
+    }
+
+    private final class Calculator implements Runnable {
+
+        @Override
+        public void run() {
+            while(!isStopped) {
+                try {
+                    final Message m = messageQueue.poll(100L, TimeUnit.MILLISECONDS);
+                    if(m != null) {
+                        for(;;) {
+                            final long seq = accumulatorSequence.get();
+                            if(accumulatorSequence.update(seq)) {
+                                try {
+                                    switch (m) {
+                                        case INCREMENT:
+                                            accumulator = accumulator+1;
+                                            break;
+                                        case DECREMENT:
+                                            accumulator = accumulator-1;
+                                            break;
+                                        case CLEAR:
+                                            accumulator = 0;
+                                            break;
+                                        case STOP:
+                                            isStopped = true;
+                                            break;
+                                    }
+                                } finally {
+                                    accumulatorSequence.commit();
+                                }
+                                break; // sequence check
+                            } else {
+                                Thread.yield();
+                            }
+                        }
+                    } else {
+                        Thread.yield();
+                    }
+                } catch (InterruptedException e) {
+                    isStopped = true;
+                }
+            }
+        }
+    }
+}
+```
