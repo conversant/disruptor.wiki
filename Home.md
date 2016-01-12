@@ -5,7 +5,7 @@ Disruptor is the highest performing intra-thread transfer mechanism available in
 
 ## Introduction
 
-The Conversant Disruptor is designed to be fast by exploiting only cache level optimizations while keeping the overall approach to thread transfers direct and simple.   The main advantage of the Conversant Disruptor over other Disruptor implementations is that it is based on the `Java BlockingQueue` interface so existing software can be immediately adapted to use this disruptor without significant programming changes.
+The Conversant Disruptor is designed to be fast by exploiting only cache level optimizations while keeping the overall approach to thread transfers direct and simple.   The main advantage of the Conversant Disruptor over other Disruptor implementations is that it is based on the Java `BlockingQueue` interface so existing software can be immediately adapted to use this disruptor without significant programming changes.
 
 Conversant Disruptor is a drop in replacement for `ArrayBlockingQueue` with an order of magnitude better performance.  In comparison with `LinkedTransferQueue` this disruptor implementation is roughly two times faster and does not allocate any objects internally.   Given that `LinkedTransferQueue` is state of the art in Java performance, Conversant Disruptor may yield significant performance improvements for applications that rely on fast intra-thread transfers.
 
@@ -25,8 +25,8 @@ Conversant Disruptor provides four different implementations.   The `ConcurrentQ
 ------------|--------------
 `PushPullConcurrentQueue` | Single producer, single consumer `ConcurrentQueue`
 `MultithreadConcurrentQueue` | Multi producer, multi consumer `ConcurrentQueue`
-`PushPullBlockingQueue` | Single producer, single consumer `Java BlockingQueue`
-`DisruptorBlockingQueue`| Multi producer, multi consumer `Java Blocking Queue`
+`PushPullBlockingQueue` | Single producer, single consumer Java `BlockingQueue`
+`DisruptorBlockingQueue`| Multi producer, multi consumer Java `BlockingQueue`
 
 ### Batch
 
