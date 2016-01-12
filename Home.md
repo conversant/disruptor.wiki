@@ -13,13 +13,13 @@ Conversant Disruptor is capable of 4ns intra-thread transfers for push-pull sena
 
 ## Getting Started
 
-Getting started with Conversant Disruptor is easy!   Simply download and build the Java package.    Once you have included the dependency in your project, you may use the Conversant Disruptor as you would any other `Java BlockingQueue`.
+Getting started with Conversant Disruptor is easy!   Simply download and build the Java package.    Once you have included the dependency in your project, you may use the Conversant Disruptor as you would any other Java `BlockingQueue`.
 
 Conversant Disruptor comes in two flavors:  `PushPull` and `Multithread`.   `PushPull` is designed to work in the special case where there is only one producer thread and one consumer thread present.    It is critical that this requirement is met, because the performance advantage of the `PushPull` implementation comes at the cost of not being thread safe for multiple producer or consumer threads.  If you access the `PushPull` implementation with multiple simultaneous threads ~data will be lost.~
 
 The `Multithread` implementation provides a full blocking queue implementation which may be used with multiple producer and consumer threads, however keep in mind that performance is degraded as the number of threads increase.   This is a natural artifact of the disruptor strategy because most of performance comes from a particular thread obtaining the shared context by chance.  The number of threads should be kept to a minimum.     Ultimately there is a 5x performance penalty for using the `Multithread` version even for a push-pull scenario.
 
-Conversant Disruptor provides four different implementations.   The `ConcurrentQueue` implementations provide the rudimentary queuing functionality without any of the timing or waiting functionality spec'd by Java's api.   This is useful if you are developing an application that will utilize spin locking or where timed waiting is not needed.  The `BlockingQueue` implementations provide full support of the `Java BlockingQueue` interface including blocking and waiting timing support.
+Conversant Disruptor provides four different implementations.   The `ConcurrentQueue` implementations provide the rudimentary queuing functionality without any of the timing or waiting functionality spec'd by Java's api.   This is useful if you are developing an application that will utilize spin locking or where timed waiting is not needed.  The `BlockingQueue` implementations provide full support of the Java `BlockingQueue` interface including blocking and waiting timing support.
 
 | Disruptor | Description |
 ------------|--------------
