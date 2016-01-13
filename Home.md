@@ -32,7 +32,7 @@ Conversant Disruptor provides four different implementations.   The `ConcurrentQ
 
 It is convenient to access the Conversant Disruptor as a BlockingQueue, using the typical `offer(E e)` and `E poll()` approach.  However ConcurrentQueue also provides a method to bulk remove: `int remove(E[] elements)`.    In the case where thread contention is assured, the bulk removal can achieve transfer of multiple elements with the equivalent CAS/sequence overhead of just a single transaction.     For some applications this could afford an order of magnitude performance improvement.
 
-# Conversant Disruptor is now on Maven Central
+# Using Maven
 
 Maven users can incorporate Conversant Disruptor the usual way.
 
