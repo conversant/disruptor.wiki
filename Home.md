@@ -44,6 +44,10 @@ Maven users can incorporate Conversant Disruptor the usual way.
 </dependency>
 ```
  
+# 32-bit
+
+Conversant Disruptor is tuned and tested on a 64bit HotSpot JVM running on 64-bit (x86-64) Intel processors.  The Disruptor should be tested carefully and completely on other processor families or architectures prior to using it.    The maintainers can provide implementation alternatives or bug fixes if you find Disruptor is not working in your environment.
+
 ## Examples
 
 ### Intra-thread messaging
