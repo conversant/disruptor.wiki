@@ -13,7 +13,7 @@ Conversant Disruptor is capable of 4ns intra-thread transfers for push-pull sena
 
 ## Discussion Forum
 
-Conversant Disruptor now has a google group so you can follow releases and changes:   
+Conversant Disruptor has a google group so you can follow releases and changes:   
 
 https://groups.google.com/forum/#!forum/conversant-disruptor
 
