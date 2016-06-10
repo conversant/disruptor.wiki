@@ -11,6 +11,12 @@ Conversant Disruptor is a drop in replacement for `ArrayBlockingQueue` with an o
 
 Conversant Disruptor is capable of 4ns intra-thread transfers for push-pull senarios and 20ns multi-thread transfers in an 1 to N senario.    The disruptor approach is sensitive to huge numbers of threads and will not exhibit good performance if your application exploits hundreds or thousands of waiting threads.  Waiting threads will spin-lock the CPU.   From a performance perspective, designing applications to exploit hundreds or thousands of waiting threads is never advisable.
 
+## Discussion Forum
+
+Conversant Disruptor now has a google group so you can follow releases and changes:   
+
+https://groups.google.com/forum/#!forum/conversant-disruptor
+
 ## Getting Started
 
 Getting started with Conversant Disruptor is easy!   Simply download and build the Java package.    Once you have included the dependency in your project, you may use the Conversant Disruptor as you would any other Java `BlockingQueue`.
