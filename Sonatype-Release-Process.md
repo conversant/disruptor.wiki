@@ -4,7 +4,7 @@ First, build the package, source and jar<br>
 ```$ mvn -U clean source:jar javadoc:jar compile test package```
 
 Next, switch to the target directory, and rename the snapshot jars to the release jar<br>
-```$ cd target
+```$ cd target 
 $ for i in *SNAPSHOT*; do NAME=`echo $i | sed -e 's/-SNAPSHOT//g' -`; mv $i $NAME; done```
 
 Copy the pom file to the target directory.    The pom file must adhere to the sonatype conventions.<br>
