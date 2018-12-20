@@ -1,7 +1,7 @@
 To create the manual upload bundle for oss.sonatype.org:
 
 First, build the package, source and jar<br>
-```$ mvn -U clean source:jar javadoc:jar compile test package```
+```$ mvn -U clean source:jar javadoc:jar compile test verify package```
 
 Next, switch to the target directory, and rename the snapshot jars to the release jar<br>
 ```$ for i in *SNAPSHOT*; do NAME=`echo $i | sed -e 's/-SNAPSHOT//g' -`; mv $i $NAME; done```
